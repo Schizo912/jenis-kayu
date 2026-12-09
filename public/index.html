@@ -11,12 +11,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="wrap">
+<div class="wrap">
   <header>
+    <img class="wordmark" src="SEMAR8-WORDMARK.png" alt="SEMAR8" width="148" height="57">
     <h1>Daftar jenis kayu</h1>
     <p class="lead" id="lead">Memuat data…</p>
   </header>
 
+<main>
   <div class="tabs" role="tablist" aria-label="Fitur">
     <button class="tab" role="tab" id="tab-cari" aria-controls="panel-cari" aria-selected="true">Cari jenis</button>
     <button class="tab" role="tab" id="tab-cek" aria-controls="panel-cek" aria-selected="false">Cek daftar nama</button>
@@ -24,13 +26,13 @@
 
   <section class="panel" id="panel-cari" role="tabpanel" aria-labelledby="tab-cari">
     <label class="sr-only" for="q">Cari nama kayu</label>
-    <input class="search" id="q" type="search" autocomplete="off" placeholder="Nama dagang, nama botani, atau nama daerah">
+    <input class="search" id="q" type="search" autocomplete="off" placeholder="Nama dagang, botani, atau daerah">
     <div class="chips" id="chips" role="group" aria-label="Filter kelompok"></div>
     <p class="hint">Ejaan lama dan baru dianggap sama, misalnya “djati” dan “jati”.</p>
     <p class="status" id="status" aria-live="polite"></p>
     <div class="cols">
       <div class="list" id="list"></div>
-      <article class="card" id="card" aria-live="polite"></article>
+      <article class="card" id="card" tabindex="-1" aria-label="Detail jenis kayu" aria-live="polite"></article>
     </div>
   </section>
 
@@ -57,8 +59,12 @@
     <div id="result"></div>
   </section>
 
-  <p class="src" id="src"></p>
 </main>
+  <footer class="site-footer">
+    <p><strong>Sumber data</strong> SE Dirjen PHL Nomor 7 Tahun 2026 tentang Penggunaan Daftar Jenis Kayu Perdagangan Indonesia Sebagai Referensi Sistem Informasi Pengelolaan Hutan Lestari</p>
+    <p>© 2026 BPHL Wilayah VIII Surabaya · SEMAR8</p>
+  </footer>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script src="match.js" defer></script>
 <script src="app.js" defer></script>

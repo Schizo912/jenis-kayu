@@ -3,6 +3,7 @@
   var K = window.Kayu;
   var KEL = ['Indah I', 'Indah II', 'Komersial I', 'Komersial II'];
   var PAGE = 40;
+  var stackedLayout = window.matchMedia('(max-width: 860px)');
   var db = null, meta = null;
   var state = { q: '', kel: 'Semua', sel: null, shown: PAGE, res: [] };
   var batch = null;
@@ -56,7 +57,7 @@
     var q = state.q.trim();
     $('status').textContent = q
       ? nf(state.res.length) + ' jenis cocok dengan “' + q + '”'
-      : 'Menampilkan semua jenis, urut abjad';
+      : nf(state.res.length) + ' jenis, urut abjad';
     if (!state.res.length) {
       var e = h('div', 'empty');
       e.appendChild(h('strong', '', 'Tidak ada yang cocok'));
@@ -74,8 +75,16 @@
       if (j.botani[0]) b.appendChild(h('div', 'lat', j.botani[0]));
       if (q && r.k !== 'dagang') b.appendChild(h('div', 'via', 'Cocok di ' + r.f + ': ' + r.t));
       b.onclick = function () {
-        state.sel = r.i; renderList(); renderCard();
-        if (window.matchMedia('(max-width: 860px)').matches) $('card').scrollIntoView({ block: 'start' });
+        var previous = box.querySelector('[aria-current="true"]');
+        if (previous) previous.removeAttribute('aria-current');
+        b.setAttribute('aria-current', 'true');
+        state.sel = r.i;
+        renderCard();
+        if (stackedLayout.matches) {
+          var card = $('card');
+          card.focus({ preventScroll: true });
+          card.scrollIntoView({ block: 'start' });
+        }
       };
       box.appendChild(b);
     });
@@ -117,6 +126,12 @@
   function renderCard() {
     var c = $('card'); c.textContent = '';
     if (state.sel === null) { c.appendChild(h('p', 'placeholder', 'Pilih jenis dari daftar untuk melihat detailnya.')); return; }
+    var back = h('button', 'back-to-list', '← Kembali ke daftar');
+    back.type = 'button';
+    back.onclick = function () {
+      $('list').querySelector('[aria-current="true"]').focus();
+    };
+    c.appendChild(back);
     var j = db.jenis[state.sel];
     var head = h('div', 'head');
     var t = h('div');
@@ -297,7 +312,6 @@
   }).then(function (d) {
     meta = d.meta; db = K.prepare(d.jenis);
     $('lead').textContent = nf(meta.jumlah_jenis) + ' jenis dalam empat kelompok: Indah I, Indah II, Komersial I, dan Komersial II.';
-    $('src').textContent = 'Sumber data: ' + meta.sumber + ', diolah ' + meta.dibuat + '.';
     runSearch(false);
   }).catch(function () {
     $('lead').textContent = 'Data tidak bisa dimuat. Muat ulang halaman, atau cek apakah data/jenis.json ada.';
