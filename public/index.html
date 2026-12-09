@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar jenis kayu</title>
+<meta name="description" content="Cari jenis kayu menurut nama dagang, nama botani, atau nama daerah, dan cocokkan daftar nama dari Excel sekaligus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Daftar jenis kayu</h1>
+    <p class="lead" id="lead">Memuat data…</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Fitur">
+    <button class="tab" role="tab" id="tab-cari" aria-controls="panel-cari" aria-selected="true">Cari jenis</button>
+    <button class="tab" role="tab" id="tab-cek" aria-controls="panel-cek" aria-selected="false">Cek daftar nama</button>
+  </div>
+
+  <section class="panel" id="panel-cari" role="tabpanel" aria-labelledby="tab-cari">
+    <label class="sr-only" for="q">Cari nama kayu</label>
+    <input class="search" id="q" type="search" autocomplete="off" placeholder="Nama dagang, nama botani, atau nama daerah">
+    <div class="chips" id="chips" role="group" aria-label="Filter kelompok"></div>
+    <p class="hint">Ejaan lama dan baru dianggap sama, misalnya “djati” dan “jati”.</p>
+    <p class="status" id="status" aria-live="polite"></p>
+    <div class="cols">
+      <div class="list" id="list"></div>
+      <article class="card" id="card" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-cek" role="tabpanel" aria-labelledby="tab-cek" hidden>
+    <div class="box">
+      <div class="inputs">
+        <div>
+          <label for="paste">Tempel daftar nama, satu per baris</label>
+          <textarea id="paste" placeholder="Bangkirai&#10;Kauri&#10;Kayu afrika"></textarea>
+        </div>
+        <div class="file">
+          <label for="file" style="margin:0">Atau unggah file Excel / CSV</label>
+          <input type="file" id="file" accept=".xlsx,.xls,.csv">
+          <p>Kolom yang dibaca: “Nama Tanaman”, atau kolom pertama kalau tidak ada.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn main" id="run">Cocokkan</button>
+        <button class="btn" id="sample">Isi contoh</button>
+        <button class="btn" id="template">Unduh template</button>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+    </div>
+    <div id="result"></div>
+  </section>
+
+  <p class="src" id="src"></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script src="match.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
